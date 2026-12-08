@@ -343,12 +343,32 @@ function renderShell() {
     `<button lang="${k}" data-lang="${k}" aria-pressed="${k === S.lang}">${v}</button>`).join("");
   $(".tabs").innerHTML = TABS.map((k) =>
     `<button role="tab" data-tab="${k}" aria-selected="${k === S.tab}">${esc(t(`tabs.${k}`))}</button>`).join("");
+  renderTicker();
   if (D) {
     const old = (now() - new Date(D.snapshot)) / 3.6e6 > 12;
     const st = $("#stamp");
     st.textContent = t("updated", { t: fmtTime(D.snapshot) }) + (old ? " · " + t("oldData") : "");
     st.classList.toggle("old", old);
   }
+}
+// Awareness ticker: facts scroll right to left; it pauses on hover, on focus or with the button.
+let tickerLang = null;
+function renderTicker() {
+  const track = $("#ticker"), btn = $("#tickerToggle");
+  btn.textContent = S.tickerPaused ? "▶" : "⏸";
+  btn.setAttribute("aria-label", t(S.tickerPaused ? "play" : "pause"));
+  btn.setAttribute("aria-pressed", String(!!S.tickerPaused));
+  track.classList.toggle("paused", !!S.tickerPaused);
+  if (tickerLang === S.lang) return; // keep the animation running across re-renders
+  tickerLang = S.lang;
+  const facts = t("facts");
+  const run = (hidden) => `<span class="ticker-run"${hidden ? ' aria-hidden="true"' : ""}>${facts.map((f) =>
+    `<span class="fact">${esc(f)}</span>`).join('<span class="sep" aria-hidden="true">❤</span>')}<span class="sep" aria-hidden="true">❤</span></span>`;
+  track.innerHTML = run(false) + run(true); // two copies make a seamless loop
+  requestAnimationFrame(() => {
+    const w = track.firstElementChild.offsetWidth;
+    track.style.setProperty("--ticker-time", `${Math.max(30, w / 70)}s`); // about 70 px per second
+  });
 }
 function render() {
   renderShell();
@@ -382,6 +402,8 @@ document.addEventListener("click", (e) => {
     navigator.clipboard?.writeText(requestMessage()).then(() => { el.textContent = t("copied"); });
   }
   else if (ds.example) ask(ds.example);
+  else if (el.id === "tickerToggle") { S.tickerPaused = !S.tickerPaused; renderTicker(); }
+  else if ("exampleDonor" in ds) { if (!D) return; go("assistant"); ask(t("examples")[2]); }
   else if ("locate" in ds) {
     if (!navigator.geolocation) { S.notice = t("noLocation"); render(); return; }
     el.textContent = t("locating");

@@ -26,6 +26,26 @@ h1 { margin: 0; font-size: 1.5rem; letter-spacing: .2px; }
 .sos { background: var(--red-dark); color: #fff; padding: 8px 16px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: .92rem; }
 .sos span { flex: 1 1 200px; }
 .sos-call { background: #fff; color: var(--red-dark); font-weight: 700; text-decoration: none; border-radius: 999px; padding: 4px 14px; }
+/* awareness ticker */
+.ticker { display: flex; align-items: center; gap: 8px; background: #fff; border-bottom: 1px solid var(--line); padding: 6px 10px; font-size: .92rem; }
+.ticker-label { flex: none; font-weight: 700; color: var(--red); white-space: nowrap; }
+.pulse { display: inline-block; animation: beat 1.2s ease-in-out infinite; }
+@keyframes beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.25); } 30% { transform: scale(1); } 45% { transform: scale(1.15); } }
+.ticker-view { flex: 1; overflow: hidden; min-width: 0;
+  mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
+.ticker-track { display: flex; width: max-content; animation: scroll var(--ticker-time, 120s) linear infinite; }
+.ticker-track.paused, .ticker:hover .ticker-track, .ticker:focus-within .ticker-track { animation-play-state: paused; }
+.ticker-run { display: flex; align-items: center; flex: none; }
+.fact { white-space: nowrap; padding: 0 4px; }
+.sep { color: var(--red); padding: 0 14px; font-size: .8rem; }
+@keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ticker-btn { flex: none; border: 1px solid var(--line); background: #fff; border-radius: 999px; width: 32px; height: 32px; cursor: pointer; font-size: .8rem; }
+.ticker-cta { flex: none; border: 0; background: var(--red-soft); color: var(--red-dark); font-weight: 700; border-radius: 999px; padding: 6px 12px; cursor: pointer; white-space: nowrap; }
+@media (max-width: 600px) { .ticker-label > span:last-child, .ticker-cta { display: none; } .ticker { flex-wrap: nowrap; } }
+/* Without motion, show the facts as a list the user can scroll sideways. */
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; } .ticker-run[aria-hidden] { display: none; } .ticker-view { overflow-x: auto; } .pulse { animation: none; }
+}
 .stamp { margin: 0; padding: 6px 16px; font-size: .85rem; color: var(--muted); background: #fff; border-bottom: 1px solid var(--line); }
 .stamp.old { background: #fff3cd; color: #6b4e00; }
 
