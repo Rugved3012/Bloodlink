@@ -12,7 +12,7 @@ const SEVS = ["critical", "low", "moderate", "ok", "nodata"];
 const S = {
   lang: localStorage.getItem("bl.lang") || (navigator.language || "").slice(0, 2).replace(/^(?!mr|hi).*/, "en"),
   tab: "find", group: null, cat: "rbc", from: null, notice: "",
-  mapGroup: null, mapCat: "rbc", mapSel: null,
+  mapGroup: null, mapCat: "rbc", mapSel: null, mapNames: true,
   req: { group: "O+", units: "1", hospital: "", district: "", urgency: "now", name: "", phone: "" },
   chat: [], shown: 12,
 };
@@ -42,6 +42,18 @@ const fmtDate = (iso) => new Intl.DateTimeFormat(LOCALE[S.lang], {
 }).format(new Date(iso));
 const dname = (code) => districtName(D.byCode[code], S.lang);
 const shapeName = (s) => s.codes.map(dname).join(" + ");
+// Small label shifts (map units) where neighbouring names would overlap or touch the edge.
+const NUDGE = { "506": [-6, 6], "507": [8, -4], "519": [10, 0] };
+const MUMBAI = { en: "Mumbai", mr: "मुंबई", hi: "मुंबई" };
+// Map label: Mumbai City + Suburban share one outline; drop "(old name)" to keep labels short.
+const shortName = (s) => (s.codes.length > 1 ? MUMBAI[S.lang] : dname(s.codes[0]).replace(/\s*\(.*\)/, ""));
+function tipHtml(i) {
+  const s = D.map.shapes[i];
+  const ds = districtStock(D.banks, s.codes, S.mapCat, now());
+  const sev = severity(ds, S.mapGroup);
+  const u = S.mapGroup ? ` · ${S.mapGroup}: ${ds.units[S.mapGroup]} ${t("units")}` : "";
+  return `<b>${esc(shapeName(s))}</b><span class="sevtag ${sev}">${esc(t(`sev.${sev}`))}</span>${esc(u)}`;
+}
 const catName = (c) => t(`cats.${c}`);
 const typeName = (k) => (t("types") || {})[k] || k;
 
@@ -115,7 +127,8 @@ function projection() {
   const k = Math.cos(((y0 + y1) / 2) * Math.PI / 180), W = 600, sc = W / ((x1 - x0) * k), pad = 6;
   const P = ([x, y]) => [((x - x0) * k * sc + pad).toFixed(1), ((y1 - y) * sc + pad).toFixed(1)];
   const paths = D.map.shapes.map((s) => s.rings.map((r) => "M" + r.map((p) => P(p).join(",")).join("L") + "Z").join(""));
-  PROJ = { paths, w: W + 2 * pad, h: Math.ceil((y1 - y0) * sc + 2 * pad) };
+  const centres = D.map.shapes.map((s) => P(s.c));
+  PROJ = { paths, centres, w: W + 2 * pad, h: Math.ceil((y1 - y0) * sc + 2 * pad) };
   return PROJ;
 }
 function viewMap() {
@@ -128,6 +141,16 @@ function viewMap() {
       aria-label="${esc(shapeName(s))}: ${esc(t(`sev.${sev}`))}"><title>${esc(shapeName(s))}: ${esc(t(`sev.${sev}`))}</title></path>`;
   });
   if (S.mapSel != null) shapes.push(shapes.splice(S.mapSel, 1)[0]); // draw the selected outline on top
+  const labels = S.mapNames ? `<g class="labels" aria-hidden="true">${D.map.shapes.map((s, i) => {
+    const [dx, dy] = NUDGE[s.codes[0]] || [0, 0];
+    const x = +P.centres[i][0] + dx, y = +P.centres[i][1] + dy;
+    const name = shortName(s), words = name.split(" ");
+    // Long two-word names (Chhatrapati Sambhajinagar) go on two lines.
+    const body = name.length > 14 && words.length > 1
+      ? `<tspan x="${x}" dy="-0.55em">${esc(words.slice(0, -1).join(" "))}</tspan><tspan x="${x}" dy="1.1em">${esc(words.at(-1))}</tspan>`
+      : esc(name);
+    return `<text x="${x}" y="${y}"${S.mapSel === i ? ' class="sel"' : ""}>${body}</text>`;
+  }).join("")}</g>` : "";
   let panel = `<p class="sub">${esc(t("mapSub"))}</p>`;
   if (S.mapSel != null) {
     const s = D.map.shapes[S.mapSel];
@@ -146,8 +169,10 @@ function viewMap() {
   return `<h2>${esc(t("mapTitle"))}</h2>
     <div class="field">${groupChips(S.mapGroup, "mgroup", true, "allGroups")}</div>
     <div class="field">${catChips(S.mapCat, "mcat")}</div>
-    <div class="map-wrap"><div>
-      <svg class="map" viewBox="0 0 ${P.w} ${P.h}" role="img" aria-label="${esc(t("mapTitle"))}">${shapes.join("")}</svg>
+    <div class="field"><button class="chip small" data-mnames aria-pressed="${S.mapNames}">🏷️ ${esc(t("showNames"))}</button></div>
+    <div class="map-wrap"><div class="map-box">
+      <svg class="map" viewBox="0 0 ${P.w} ${P.h}" role="img" aria-label="${esc(t("mapTitle"))}">${shapes.join("")}${labels}</svg>
+      <div class="tip" id="mtip" hidden></div>
       <div class="legend">${SEVS.map((k) => `<span><i class="sw ${k}"></i>${esc(t(`sev.${k}`))}</span>`).join("")}</div>
       <p class="note">${esc(S.mapGroup ? t("mapRuleGroup") : t("mapRuleAll"))} ${esc(t("mapRuleFresh"))}</p>
     </div><div class="panel" id="mpanel">${panel}</div></div>`;
@@ -347,6 +372,7 @@ document.addEventListener("click", (e) => {
   else if (ds.fcat) { S.cat = ds.fcat; S.shown = 12; render(); }
   else if ("mgroup" in ds) { S.mapGroup = ds.mgroup || null; render(); }
   else if (ds.mcat) { S.mapCat = ds.mcat; render(); }
+  else if ("mnames" in ds) { S.mapNames = !S.mapNames; render(); }
   else if (ds.shape) { S.mapSel = +ds.shape; render(); $("#mpanel")?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
   else if (ds.findin) { S.from = { code: ds.findin }; S.group = S.mapGroup; S.cat = S.mapCat; S.notice = ""; S.shown = 12; go("find"); }
   else if (ds.findgroup) { S.group = ds.findgroup; S.cat = "rbc"; S.shown = 12; go("find"); }
@@ -368,6 +394,24 @@ document.addEventListener("click", (e) => {
     }, () => { S.notice = t("noLocation"); render(); }, { timeout: 15000, maximumAge: 600000 });
   }
 });
+function showTip(path, x, y) {
+  const tip = $("#mtip"), box = path.closest(".map-box");
+  if (!tip || !box) return;
+  tip.innerHTML = tipHtml(+path.dataset.shape);
+  tip.hidden = false;
+  const r = box.getBoundingClientRect();
+  if (x == null) { const b = path.getBoundingClientRect(); x = b.left + b.width / 2; y = b.top + b.height / 2; }
+  const left = Math.min(Math.max(x - r.left, tip.offsetWidth / 2 + 4), r.width - tip.offsetWidth / 2 - 4);
+  tip.style.left = left + "px";
+  tip.style.top = Math.max(y - r.top - 14, tip.offsetHeight + 4) + "px";
+}
+const hideTip = () => { const tip = $("#mtip"); if (tip) tip.hidden = true; };
+document.addEventListener("pointermove", (e) => {
+  const p = e.target.closest?.("path[data-shape]");
+  if (p && e.pointerType === "mouse") showTip(p, e.clientX, e.clientY); else hideTip();
+});
+document.addEventListener("focusin", (e) => { if (e.target.dataset?.shape) showTip(e.target); });
+document.addEventListener("focusout", hideTip);
 document.addEventListener("keydown", (e) => {
   if ((e.key === "Enter" || e.key === " ") && e.target.dataset?.shape) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click", { bubbles: true })); }
 });

@@ -86,6 +86,14 @@ select, input[type=text], input[type=tel], input[type=number] { border: 1.5px so
 svg.map { width: 100%; height: auto; display: block; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
 svg.map path { stroke: #fff; stroke-width: .8; cursor: pointer; transition: opacity .15s; }
 svg.map path:hover { opacity: .8; }
+.map-box { position: relative; }
+svg.map .labels text { font-size: 9.5px; font-weight: 600; fill: #241414; text-anchor: middle; dominant-baseline: middle;
+  paint-order: stroke; stroke: rgba(255,255,255,.85); stroke-width: 2.6px; stroke-linejoin: round; pointer-events: none; }
+svg.map .labels text.sel { font-weight: 800; font-size: 11px; }
+@media (max-width: 520px) { svg.map .labels text { font-size: 13px; stroke-width: 3px; } }
+.tip { position: absolute; transform: translate(-50%, -100%); background: #241414; color: #fff; padding: 6px 10px; border-radius: 8px;
+  font-size: .85rem; pointer-events: none; white-space: nowrap; display: flex; gap: 6px; align-items: center; z-index: 3; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.tip[hidden] { display: none; }
 svg.map path.sel { stroke: var(--ink); stroke-width: 2.2; }
 .critical { fill: var(--critical); } .low { fill: var(--low); } .moderate { fill: var(--moderate); } .ok { fill: var(--ok); } .nodata { fill: var(--nodata); }
 .legend { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 4px; font-size: .88rem; }
