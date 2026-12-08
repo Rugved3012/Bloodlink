@@ -81,7 +81,7 @@ class Client:
     def __init__(self, pause=2.0, timeout=60):
         self.s = requests.Session()
         self.s.headers.update({
-            "User-Agent": "BloodLink/1.0 (open-source research project; github.com/Rugved3012/bloodlink)",
+            "User-Agent": "BloodLink/1.0 (open-source research project; github.com/Rugved3012/Bloodlink)",
             "Referer": BASE + "stockAvailability.cnt",
             "X-Requested-With": "XMLHttpRequest",
         })

@@ -2,7 +2,7 @@
 
 **Find blood in Maharashtra, fast.** Live blood stock for every blood bank in all 36 districts, by blood group and component. In English, मराठी and हिंदी.
 
-**Live site:** https://rugved3012.github.io/bloodlink/
+**Live site:** https://rugved3012.github.io/Bloodlink/
 
 > Repo **5/60** of our 60-repo series · built by **Rugved Korhale & Nikita Kaner** · https://rugved-nikita.vercel.app
 
