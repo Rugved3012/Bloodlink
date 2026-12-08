@@ -4,7 +4,7 @@
 
 **Live site:** https://rugved3012.github.io/Bloodlink/
 
-> Repo **5/60** of our 60-repo series · built by **Rugved Korhale & Nikita Kaner** · https://rugved-nikita.vercel.app
+> Repo **5/60** of our 60-repo series · built by **Nikita Kaner & Rugved Korhale** · https://nikita-rugved.vercel.app
 
 ## What it does
 
