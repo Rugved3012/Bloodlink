@@ -1,0 +1,433 @@
+[
+ {
+  "code": "522",
+  "portal": "Ahmadnagar",
+  "en": "Ahilyanagar (Ahmednagar)",
+  "mr": "अहिल्यानगर",
+  "hi": "अहिल्यानगर",
+  "aliases": [
+   "ahmadnagar",
+   "ahmednagar",
+   "ahilyanagar",
+   "nagar",
+   "अहमदनगर",
+   "अहिल्यानगर"
+  ],
+  "geo": "Ahmednagar"
+ },
+ {
+  "code": "501",
+  "portal": "Akola",
+  "en": "Akola",
+  "mr": "अकोला",
+  "hi": "अकोला",
+  "aliases": [
+   "akola"
+  ],
+  "geo": "Akola"
+ },
+ {
+  "code": "503",
+  "portal": "Amravati",
+  "en": "Amravati",
+  "mr": "अमरावती",
+  "hi": "अमरावती",
+  "aliases": [
+   "amravati",
+   "amaravati"
+  ],
+  "geo": "Amravati"
+ },
+ {
+  "code": "506",
+  "portal": "Bhandara",
+  "en": "Bhandara",
+  "mr": "भंडारा",
+  "hi": "भंडारा",
+  "aliases": [
+   "bhandara"
+  ],
+  "geo": "Bhandara"
+ },
+ {
+  "code": "523",
+  "portal": "Bid",
+  "en": "Beed",
+  "mr": "बीड",
+  "hi": "बीड",
+  "aliases": [
+   "beed",
+   "bid",
+   "bhir"
+  ],
+  "geo": "Beed"
+ },
+ {
+  "code": "500",
+  "portal": "Buldana",
+  "en": "Buldhana",
+  "mr": "बुलढाणा",
+  "hi": "बुलढाणा",
+  "aliases": [
+   "buldhana",
+   "buldana"
+  ],
+  "geo": "Buldhana"
+ },
+ {
+  "code": "509",
+  "portal": "Chandrapur",
+  "en": "Chandrapur",
+  "mr": "चंद्रपूर",
+  "hi": "चंद्रपुर",
+  "aliases": [
+   "chandrapur",
+   "chanda"
+  ],
+  "geo": "Chandrapur"
+ },
+ {
+  "code": "515",
+  "portal": "Chhatrapati Sambhajinagar",
+  "en": "Chhatrapati Sambhajinagar (Aurangabad)",
+  "mr": "छत्रपती संभाजीनगर",
+  "hi": "छत्रपति संभाजीनगर",
+  "aliases": [
+   "aurangabad",
+   "sambhajinagar",
+   "chhatrapati sambhajinagar",
+   "औरंगाबाद",
+   "संभाजीनगर"
+  ],
+  "geo": "Aurangabad"
+ },
+ {
+  "code": "525",
+  "portal": "Dharashiv",
+  "en": "Dharashiv (Osmanabad)",
+  "mr": "धाराशिव",
+  "hi": "धाराशिव",
+  "aliases": [
+   "dharashiv",
+   "osmanabad",
+   "उस्मानाबाद"
+  ],
+  "geo": "Osmanabad"
+ },
+ {
+  "code": "498",
+  "portal": "Dhule",
+  "en": "Dhule",
+  "mr": "धुळे",
+  "hi": "धुले",
+  "aliases": [
+   "dhule",
+   "dhulia"
+  ],
+  "geo": "Dhule"
+ },
+ {
+  "code": "508",
+  "portal": "Gadchiroli",
+  "en": "Gadchiroli",
+  "mr": "गडचिरोली",
+  "hi": "गढ़चिरौली",
+  "aliases": [
+   "gadchiroli"
+  ],
+  "geo": "Gadchiroli"
+ },
+ {
+  "code": "507",
+  "portal": "Gondiya",
+  "en": "Gondia",
+  "mr": "गोंदिया",
+  "hi": "गोंदिया",
+  "aliases": [
+   "gondia",
+   "gondiya"
+  ],
+  "geo": "Gondia"
+ },
+ {
+  "code": "512",
+  "portal": "Hingoli",
+  "en": "Hingoli",
+  "mr": "हिंगोली",
+  "hi": "हिंगोली",
+  "aliases": [
+   "hingoli"
+  ],
+  "geo": "Hingoli"
+ },
+ {
+  "code": "499",
+  "portal": "Jalgaon",
+  "en": "Jalgaon",
+  "mr": "जळगाव",
+  "hi": "जलगांव",
+  "aliases": [
+   "jalgaon",
+   "जलगाव"
+  ],
+  "geo": "Jalgaon"
+ },
+ {
+  "code": "514",
+  "portal": "Jalna",
+  "en": "Jalna",
+  "mr": "जालना",
+  "hi": "जालना",
+  "aliases": [
+   "jalna"
+  ],
+  "geo": "Jalna"
+ },
+ {
+  "code": "530",
+  "portal": "Kolhapur",
+  "en": "Kolhapur",
+  "mr": "कोल्हापूर",
+  "hi": "कोल्हापुर",
+  "aliases": [
+   "kolhapur"
+  ],
+  "geo": "Kolhapur"
+ },
+ {
+  "code": "524",
+  "portal": "Latur",
+  "en": "Latur",
+  "mr": "लातूर",
+  "hi": "लातूर",
+  "aliases": [
+   "latur"
+  ],
+  "geo": "Latur"
+ },
+ {
+  "code": "519",
+  "portal": "Mumbai",
+  "en": "Mumbai City",
+  "mr": "मुंबई शहर",
+  "hi": "मुंबई शहर",
+  "aliases": [
+   "mumbai city",
+   "bombay",
+   "mumbai",
+   "मुंबई",
+   "बॉम्बे"
+  ],
+  "geo": "Mumbai"
+ },
+ {
+  "code": "518",
+  "portal": "Mumbai Suburban",
+  "en": "Mumbai Suburban",
+  "mr": "मुंबई उपनगर",
+  "hi": "मुंबई उपनगर",
+  "aliases": [
+   "mumbai suburban",
+   "suburban",
+   "andheri",
+   "borivali",
+   "bandra",
+   "उपनगर"
+  ],
+  "geo": "Mumbai"
+ },
+ {
+  "code": "505",
+  "portal": "Nagpur",
+  "en": "Nagpur",
+  "mr": "नागपूर",
+  "hi": "नागपुर",
+  "aliases": [
+   "nagpur"
+  ],
+  "geo": "Nagpur"
+ },
+ {
+  "code": "511",
+  "portal": "Nanded",
+  "en": "Nanded",
+  "mr": "नांदेड",
+  "hi": "नांदेड़",
+  "aliases": [
+   "nanded",
+   "vishnupuri"
+  ],
+  "geo": "Nanded"
+ },
+ {
+  "code": "497",
+  "portal": "Nandurbar",
+  "en": "Nandurbar",
+  "mr": "नंदुरबार",
+  "hi": "नंदुरबार",
+  "aliases": [
+   "nandurbar"
+  ],
+  "geo": "Nandurbar"
+ },
+ {
+  "code": "516",
+  "portal": "Nashik",
+  "en": "Nashik",
+  "mr": "नाशिक",
+  "hi": "नासिक",
+  "aliases": [
+   "nashik",
+   "nasik"
+  ],
+  "geo": "Nashik"
+ },
+ {
+  "code": "669",
+  "portal": "Palghar",
+  "en": "Palghar",
+  "mr": "पालघर",
+  "hi": "पालघर",
+  "aliases": [
+   "palghar"
+  ],
+  "geo": "Palghar"
+ },
+ {
+  "code": "513",
+  "portal": "Parbhani",
+  "en": "Parbhani",
+  "mr": "परभणी",
+  "hi": "परभणी",
+  "aliases": [
+   "parbhani"
+  ],
+  "geo": "Parbhani"
+ },
+ {
+  "code": "521",
+  "portal": "Pune",
+  "en": "Pune",
+  "mr": "पुणे",
+  "hi": "पुणे",
+  "aliases": [
+   "pune",
+   "poona"
+  ],
+  "geo": "Pune"
+ },
+ {
+  "code": "520",
+  "portal": "Raigarh",
+  "en": "Raigad",
+  "mr": "रायगड",
+  "hi": "रायगढ़",
+  "aliases": [
+   "raigad",
+   "raigarh",
+   "alibag"
+  ],
+  "geo": "Raigad"
+ },
+ {
+  "code": "528",
+  "portal": "Ratnagiri",
+  "en": "Ratnagiri",
+  "mr": "रत्नागिरी",
+  "hi": "रत्नागिरी",
+  "aliases": [
+   "ratnagiri"
+  ],
+  "geo": "Ratnagiri"
+ },
+ {
+  "code": "531",
+  "portal": "Sangli",
+  "en": "Sangli",
+  "mr": "सांगली",
+  "hi": "सांगली",
+  "aliases": [
+   "sangli"
+  ],
+  "geo": "Sangli"
+ },
+ {
+  "code": "527",
+  "portal": "Satara",
+  "en": "Satara",
+  "mr": "सातारा",
+  "hi": "सतारा",
+  "aliases": [
+   "satara"
+  ],
+  "geo": "Satara"
+ },
+ {
+  "code": "529",
+  "portal": "Sindhudurg",
+  "en": "Sindhudurg",
+  "mr": "सिंधुदुर्ग",
+  "hi": "सिंधुदुर्ग",
+  "aliases": [
+   "sindhudurg"
+  ],
+  "geo": "Sindhudurg"
+ },
+ {
+  "code": "526",
+  "portal": "Solapur",
+  "en": "Solapur",
+  "mr": "सोलापूर",
+  "hi": "सोलापुर",
+  "aliases": [
+   "solapur",
+   "sholapur"
+  ],
+  "geo": "Solapur"
+ },
+ {
+  "code": "517",
+  "portal": "Thane",
+  "en": "Thane",
+  "mr": "ठाणे",
+  "hi": "ठाणे",
+  "aliases": [
+   "thane"
+  ],
+  "geo": "Thane"
+ },
+ {
+  "code": "504",
+  "portal": "Wardha",
+  "en": "Wardha",
+  "mr": "वर्धा",
+  "hi": "वर्धा",
+  "aliases": [
+   "wardha"
+  ],
+  "geo": "Wardha"
+ },
+ {
+  "code": "502",
+  "portal": "Washim",
+  "en": "Washim",
+  "mr": "वाशिम",
+  "hi": "वाशिम",
+  "aliases": [
+   "washim"
+  ],
+  "geo": "Washim"
+ },
+ {
+  "code": "510",
+  "portal": "Yavatmal",
+  "en": "Yavatmal",
+  "mr": "यवतमाळ",
+  "hi": "यवतमाल",
+  "aliases": [
+   "yavatmal",
+   "yeotmal"
+  ],
+  "geo": "Yavatmal"
+ }
+]
