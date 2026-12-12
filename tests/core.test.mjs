@@ -23,6 +23,17 @@ test("districts by new, old and local names", () => {
   assert.equal(name("nothing here"), undefined);
 });
 
+test("Marathi place-name endings and Mumbai in Devanagari", () => {
+  assert.equal(name("ओ निगेटिव्ह पुण्यात"), "Pune");
+  assert.equal(name("ठाण्याजवळ रक्तपेढी"), "Thane");
+  assert.equal(name("साताऱ्यात बी पॉझिटिव्ह"), "Satara");
+  assert.equal(name("भंडाऱ्यात"), "Bhandara");
+  assert.equal(name("कोल्हापुरात रक्त"), "Kolhapur");
+  assert.equal(name("नागपुरात"), "Nagpur");
+  assert.equal(name("मुंबई में A+"), "Mumbai City");
+  assert.equal(name("मुंबई उपनगरात"), "Mumbai Suburban");
+});
+
 test("question intents", () => {
   assert.equal(parseQuestion("How do I register as a donor?", districts).intent, "donor");
   const q = parseQuestion("Which districts have an O- shortage?", districts);

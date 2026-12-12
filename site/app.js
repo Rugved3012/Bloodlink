@@ -343,6 +343,8 @@ function renderShell() {
     `<button lang="${k}" data-lang="${k}" aria-pressed="${k === S.lang}">${v}</button>`).join("");
   $(".tabs").innerHTML = TABS.map((k) =>
     `<button role="tab" data-tab="${k}" aria-selected="${k === S.tab}">${esc(t(`tabs.${k}`))}</button>`).join("");
+  showTab();
+  document.title = `BloodLink: ${t("tagline")}`;
   renderTicker();
   if (D) {
     const old = (now() - new Date(D.snapshot)) / 3.6e6 > 12;
@@ -351,6 +353,20 @@ function renderShell() {
     st.classList.toggle("old", old);
   }
 }
+// On narrow screens the tab bar scrolls sideways: keep the chosen tab in view and fade the edge that has more tabs.
+function showTab() {
+  const bar = $(".tabs"), on = bar.querySelector('[aria-selected="true"]');
+  if (on && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2;
+  tabEdges();
+}
+function tabEdges() {
+  const bar = $(".tabs");
+  bar.classList.toggle("more-left", bar.scrollLeft > 4);
+  bar.classList.toggle("more-right", bar.scrollLeft + bar.clientWidth < bar.scrollWidth - 4);
+}
+$(".tabs").addEventListener("scroll", tabEdges, { passive: true });
+window.addEventListener("resize", tabEdges);
+
 // Awareness ticker: facts scroll right to left; it pauses on hover, on focus or with the button.
 let tickerLang = null;
 function renderTicker() {
@@ -370,9 +386,19 @@ function renderTicker() {
     track.style.setProperty("--ticker-time", `${Math.max(30, w / 70)}s`); // about 70 px per second
   });
 }
+// Every change redraws the page. Put focus back on the same control afterwards, so keyboard and screen reader
+// users keep their place (a mouse or touch tap on the map is left alone, so no tooltip pops up after it).
+function focusKey(el) {
+  if (!el || el === document.body || !(el.matches(":focus-visible") || el.matches("select, input, textarea"))) return null;
+  if (el.id) return "#" + CSS.escape(el.id);
+  const a = el.getAttributeNames().find((n) => n.startsWith("data-"));
+  return a ? `[${a}="${el.getAttribute(a).replace(/["\\]/g, "\\$&")}"]` : null;
+}
 function render() {
+  const key = focusKey(document.activeElement);
   renderShell();
   if (D) $("#main").innerHTML = VIEWS[S.tab]();
+  if (key) document.querySelector(key)?.focus({ preventScroll: true });
 }
 function go(tab, focus = true) {
   S.tab = VIEWS[tab] ? tab : "find";
@@ -402,6 +428,7 @@ document.addEventListener("click", (e) => {
     navigator.clipboard?.writeText(requestMessage()).then(() => { el.textContent = t("copied"); });
   }
   else if (ds.example) ask(ds.example);
+  else if ("retry" in ds) { $("#main").innerHTML = `<p class="loading">${esc(t("loading"))}</p>`; load(); }
   else if (el.id === "tickerToggle") { S.tickerPaused = !S.tickerPaused; renderTicker(); }
   else if ("exampleDonor" in ds) { if (!D) return; go("assistant"); ask(t("examples")[2]); }
   else if ("locate" in ds) {
@@ -460,7 +487,8 @@ async function load() {
     render();
   } catch (err) {
     console.error(err);
-    $("#main").innerHTML = `<p class="error">${esc(t("loadFail"))}</p>`;
+    $("#main").innerHTML = `<p class="error" role="alert">${esc(t("loadFail"))}</p>
+      <p class="center"><button class="btn" data-retry>${esc(t("retry"))}</button></p>`;
   }
 }
 load();

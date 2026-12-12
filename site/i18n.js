@@ -75,7 +75,8 @@ export const T = {
     stateWide: "Across Maharashtra, fresher stock first. Choose a district to see the nearest.", compare: "O+ for comparison: {n} units",
     tbl: { district: "District", banks: "Blood banks", recent: "Updated in 7 days" }, loading: "Loading stock…", loadFail: "Could not load stock data. Check your connection and try again.",
     you: "You", more: "Show more", skip: "Skip to content",
-    source: "Source", code: "Code on GitHub",
+    source: "Source", code: "Code on GitHub", retry: "Try again",
+    series: "Project 05/60 in the Nikita & Rugved series.", allProjects: "All our projects",
   },
   mr: {
     tagline: "महाराष्ट्रात रक्त लवकर शोधा",
@@ -151,7 +152,8 @@ export const T = {
     stateWide: "संपूर्ण महाराष्ट्र, ताजा साठा आधी. जवळच्या रक्तपेढ्यांसाठी जिल्हा निवडा.", compare: "तुलनेसाठी O+: {n} युनिट",
     tbl: { district: "जिल्हा", banks: "रक्तपेढ्या", recent: "7 दिवसांत अपडेट" }, loading: "साठा लोड होत आहे…", loadFail: "साठ्याची माहिती लोड झाली नाही. इंटरनेट तपासून पुन्हा प्रयत्न करा.",
     you: "तुम्ही", more: "आणखी दाखवा", skip: "मुख्य मजकुराकडे जा",
-    source: "स्रोत", code: "GitHub वर कोड",
+    source: "स्रोत", code: "GitHub वर कोड", retry: "पुन्हा प्रयत्न करा",
+    series: "निकिता आणि रुग्वेद मालिकेतील प्रकल्प 05/60.", allProjects: "आमचे सर्व प्रकल्प",
   },
   hi: {
     tagline: "महाराष्ट्र में जल्दी खून खोजें",
@@ -227,7 +229,8 @@ export const T = {
     stateWide: "पूरा महाराष्ट्र, ताज़ा स्टॉक पहले। नज़दीकी बैंकों के लिए ज़िला चुनें।", compare: "तुलना के लिए O+: {n} यूनिट",
     tbl: { district: "ज़िला", banks: "ब्लड बैंक", recent: "7 दिन में अपडेट" }, loading: "स्टॉक लोड हो रहा है…", loadFail: "स्टॉक डेटा लोड नहीं हुआ। इंटरनेट जाँचकर फिर कोशिश करें।",
     you: "आप", more: "और दिखाएँ", skip: "मुख्य सामग्री पर जाएँ",
-    source: "स्रोत", code: "GitHub पर कोड",
+    source: "स्रोत", code: "GitHub पर कोड", retry: "फिर कोशिश करें",
+    series: "निकिता और रुग्वेद सीरीज़ का प्रोजेक्ट 05/60.", allProjects: "हमारे सभी प्रोजेक्ट",
   },
 };
 

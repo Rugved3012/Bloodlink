@@ -133,14 +133,24 @@ export function parseGroup(text) {
   return null;
 }
 
+// Devanagari spellings mix long and short vowels (नागपूर, नागपुर, नागपुरात), so names are compared without that difference.
+const VOWELS = (s) => s.replace(/ू/g, "ु").replace(/ी/g, "ि");
+// Marathi changes the end of a place name before "in", "at" or "near": पुणे → पुण्यात, सातारा → साताऱ्यात.
+function oblique(name) {
+  const m = /^(.*[\u0900-\u097F])[ाे]$/.exec(name);
+  if (!m) return [];
+  const stem = m[1] + "्या";
+  return stem.endsWith("र्या") ? [stem, stem.slice(0, -4) + "ऱ्या"] : [stem];
+}
+
 /** Find a district in free text using English, Marathi, Hindi names and old names (Aurangabad, Osmanabad…). */
 export function parseDistrict(text, districts) {
-  const t = NORM(text);
+  const t = VOWELS(NORM(text));
   const names = [];
   for (const d of districts) {
     for (const n of [d.en, d.mr, d.hi, d.portal, ...d.aliases]) {
-      const k = NORM(n.replace(/\s*\(.*\)/, ""));
-      if (k.length >= 3) names.push([k, d]);
+      const base = NORM(n.replace(/\s*\(.*\)/, ""));
+      for (const k of [base, ...oblique(base)].map(VOWELS)) if (k.length >= 3) names.push([k, d]);
     }
   }
   names.sort((a, b) => b[0].length - a[0].length);
