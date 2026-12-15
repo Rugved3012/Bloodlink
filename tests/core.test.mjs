@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { parseGroup, parseDistrict, parseQuestion, severity, findBanks, districtStock } from "../site/core.js";
+import { parseGroup, parseDistrict, parseQuestion, severity, findBanks, districtStock, freshness, audit, GROUPS } from "../site/core.js";
 
 const districts = JSON.parse(readFileSync(new URL("../site/districts.json", import.meta.url)));
 const map = JSON.parse(readFileSync(new URL("../site/map.json", import.meta.url)));
@@ -62,4 +62,23 @@ test("nearest banks first", () => {
     { group: "B+", from: { code: nashik } });
   assert.deepEqual(rows.map((r) => r.bank.id), ["near", "far"]);
   assert.equal(rows[0].km, 0);
+});
+
+test("severity thresholds at every boundary", () => {
+  const one = (u) => severity({ reporting: 1, units: { "A+": u } }, "A+");
+  assert.deepEqual([0, 1, 9, 10, 29, 30].map(one), ["critical", "low", "low", "moderate", "moderate", "ok"]);
+  const zeros = (n) => severity({ reporting: 1, units: Object.fromEntries(GROUPS.map((g, i) => [g, i < n ? 0 : 5])) });
+  assert.deepEqual([0, 1, 2, 3, 4, 5, 8].map(zeros), ["ok", "moderate", "moderate", "low", "low", "critical", "critical"]);
+});
+
+test("freshness buckets and the audit of quiet banks", () => {
+  const hoursAgo = (h) => new Date(new Date(now) - h * 3.6e6).toISOString();
+  const age = (h) => freshness({ updated: hoursAgo(h), live: false }, now);
+  assert.deepEqual([0, 24, 25, 72, 73, 168, 169].map(age), ["fresh", "fresh", "recent", "recent", "old", "old", "stale"]);
+  assert.equal(freshness({ updated: hoursAgo(500), live: true }, now), "live");
+  const banks = [bank("new", "508", {}), bank("older", "508", {}, hoursAgo(400)), bank("oldest", "508", {}, hoursAgo(900))];
+  const a = audit(banks, now);
+  assert.equal(a.total, 3);
+  assert.equal(a.buckets.stale, 2);
+  assert.deepEqual(a.quiet.map((b) => b.id), ["oldest", "older"]); // longest-silent first
 });
