@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BloodLink: find blood in Maharashtra</title>
+<meta name="description" content="Live blood stock for every blood bank in Maharashtra, by blood group and district. Shortage map, rare groups and emergency request message. In English, मराठी and हिंदी.">
+<meta name="theme-color" content="#b3141c">
+<link rel="canonical" href="https://rugved3012.github.io/Bloodlink/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BloodLink">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://rugved3012.github.io/Bloodlink/">
+<meta property="og:title" content="BloodLink: find blood in Maharashtra">
+<meta property="og:description" content="Blood stock for every blood bank in Maharashtra, by blood group and district, refreshed from e-RaktKosh. In English, मराठी and हिंदी.">
+<meta property="og:image" content="https://rugved3012.github.io/Bloodlink/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BloodLink: blood stock by group and district for Maharashtra">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2C16 2 5 15 5 21a11 11 0 0 0 22 0C27 15 16 2 16 2z' fill='%23b3141c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
+<header class="top">
+  <div class="brand">
+    <svg class="drop" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2C16 2 5 15 5 21a11 11 0 0 0 22 0C27 15 16 2 16 2z"/></svg>
+    <div>
+      <h1>BloodLink</h1>
+      <p class="tagline" data-t="tagline">Find blood in Maharashtra, fast</p>
+    </div>
+  </div>
+  <div class="langs" role="group" aria-label="Language / भाषा"></div>
+</header>
+<div class="sos"><span data-t="emergency">Emergency? Ambulance 108 · Health helpline 104</span>
+  <a href="tel:108" class="sos-call">108</a><a href="tel:104" class="sos-call">104</a></div>
+<section class="ticker" aria-roledescription="ticker">
+  <span class="ticker-label"><span class="pulse" aria-hidden="true">🩸</span> <span data-t="tickerLabel">Why donate blood</span></span>
+  <div class="ticker-view"><div class="ticker-track" id="ticker"></div></div>
+  <button class="ticker-btn" id="tickerToggle" aria-pressed="false">⏸</button>
+  <button class="ticker-cta" data-example-donor data-t="howDonate">How to donate →</button>
+</section>
+<p class="stamp" id="stamp"></p>
+<nav class="tabs" role="tablist"></nav>
+<main id="main" tabindex="-1">
+  <p class="loading" data-t="loading">Loading stock…</p>
+</main>
+<footer>
+  <p data-t="disclaimer"></p>
+  <p><a href="#about" data-t="about">About BloodLink</a> · <a href="https://github.com/Rugved3012/Bloodlink" data-t="code">Code on GitHub</a></p>
+  <p class="series"><span data-t="series">Project 05/60 in the Nikita &amp; Rugved series.</span> <a href="https://nikita-rugved.vercel.app" data-t="allProjects">All our projects</a></p>
+</footer>
+<script type="module" src="app.js"></script>
+<script defer src="https://nikita-rugved.vercel.app/t.js" data-site="bloodlink"></script>
+</body>
+</html>
