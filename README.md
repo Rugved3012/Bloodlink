@@ -35,6 +35,20 @@ Only stock updated in the last 7 days counts.
 - **One group:** 0 units is critical, 1–9 is low, 10–29 is moderate, and 30+ is sufficient.
 - **All groups:** the level depends on how many of the 8 groups are at zero. 0 is sufficient, 1–2 is moderate, 3–4 is low, and 5+ is critical.
 
+## Data files
+
+The collected data is free to reuse under the MIT licence.
+
+| File | One row per | Columns |
+|---|---|---|
+| `site/data/latest.json` | – | The latest snapshot the site reads: every blood bank with its district, last update time and stock. |
+| `data/history/YYYY-MM-DD.csv.gz` | bank × category, for every snapshot that day | `snapshot`, `bank_id`, `district`, `category`, `bank_updated`, then units for each group from `A+` to `AB-` |
+| `data/district_snapshots.csv` | district × category × group, for every snapshot | `snapshot`, `district`, `category`, `group`, `units`, `banks_reporting_72h`, `banks_with_stock` |
+
+- `district` is the district `code` in `site/districts.json`, which also has the English, Marathi and Hindi names.
+- `category` is `rbc` (red cells), `plasma` or `platelets`.
+- In `district_snapshots.csv`, `units` and `banks_with_stock` only count banks that updated in the last 72 hours, and `banks_reporting_72h` is how many banks that is.
+
 ## Run it yourself
 
 ```bash
